@@ -1,0 +1,2221 @@
+/* =========================================================
+   NUESTRA HISTORIA INFINITA — STYLE.CSS
+   Base completa: móvil, tablet y escritorio
+========================================================= */
+
+/* =========================================================
+   VARIABLES Y RESET
+========================================================= */
+
+:root {
+  --negro: #030406;
+  --azul-profundo: #061a4b;
+  --azul-panel: rgba(3, 11, 31, 0.8);
+
+  --cian: #4fd1ff;
+  --cian-suave: #7ad8ff;
+  --cian-claro: #dff7ff;
+
+  --rosa: #ff658a;
+  --rosa-fuerte: #ff0055;
+  --rosa-claro: #ffb7c5;
+  --rosa-suave: #ffe2ea;
+
+  --oro: #ffd98f;
+  --blanco: #ffffff;
+
+  --texto-suave: #dce8f1;
+  --panel-rosa: rgba(28, 5, 18, 0.86);
+
+  --radio-panel: 24px;
+  --scanner-size: clamp(210px, 62vw, 260px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--negro);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: "Montserrat", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.scroll-libre {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 6px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   FONDO GENERAL
+========================================================= */
+
+.ambiente-global,
+#estrellas,
+#nebula1,
+#nebula2 {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ambiente-global {
+  z-index: -5;
+  overflow: hidden;
+  background: #020204;
+}
+
+#estrellas {
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.76) 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 196, 214, 0.4) 1px, transparent 1.3px);
+  background-position: 0 0, 130px 90px;
+  background-size: 260px 260px, 340px 340px;
+  animation: estrellasLentas 110s linear infinite;
+}
+
+#nebula1,
+#nebula2 {
+  filter: blur(54px);
+  opacity: 0.15;
+  transform: translate3d(0, 0, 0);
+}
+
+#nebula1 {
+  background:
+    radial-gradient(circle at 18% 26%, rgba(98, 46, 184, 0.58), transparent 24%),
+    radial-gradient(circle at 76% 70%, rgba(255, 73, 138, 0.26), transparent 22%);
+  animation: nebulosaUno 25s ease-in-out infinite alternate;
+}
+
+#nebula2 {
+  background:
+    radial-gradient(circle at 70% 18%, rgba(42, 138, 255, 0.28), transparent 18%),
+    radial-gradient(circle at 33% 83%, rgba(255, 118, 159, 0.23), transparent 20%);
+  animation: nebulosaDos 32s ease-in-out infinite alternate;
+}
+
+@keyframes estrellasLentas {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-280px);
+  }
+}
+
+@keyframes nebulosaUno {
+  from {
+    transform: scale(1) translate(-1%, -1%);
+  }
+
+  to {
+    transform: scale(1.09) translate(3%, 2%);
+  }
+}
+
+@keyframes nebulosaDos {
+  from {
+    transform: scale(1.02) translate(2%, -2%);
+  }
+
+  to {
+    transform: scale(1.12) translate(-3%, 3%);
+  }
+}
+
+/* =========================================================
+   ACTO I — ACCESO BIOMÉTRICO
+========================================================= */
+
+#pantallaInicio {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(10, 46, 112, 0.9) 0%,
+      rgba(3, 12, 39, 0.94) 34%,
+      #000000 100%
+    );
+}
+
+#pantallaInicio::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  content: "";
+  opacity: 0.72;
+  background:
+    radial-gradient(circle at center, rgba(79, 209, 255, 0.11) 0 1px, transparent 1.5px),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.38) 0 1px, transparent 1.6px);
+  background-position: 0 0, 130px 130px;
+  background-size: 170px 170px, 310px 310px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 23%,
+    #000000 77%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 23%,
+    #000000 77%,
+    transparent 100%
+  );
+  animation: campoEstelar 18s linear infinite;
+}
+
+#pantallaInicio::after {
+  position: absolute;
+  z-index: -1;
+  inset: -30%;
+  content: "";
+  opacity: 0.55;
+  background:
+    conic-gradient(
+      from 90deg at 50% 50%,
+      transparent,
+      rgba(79, 209, 255, 0.06),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 0 22%,
+      rgba(79, 209, 255, 0.08) 26%,
+      transparent 48%
+    );
+  animation: pulsoCampo 7s ease-in-out infinite;
+}
+
+.hud-corners {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(12px, 3vw, 24px);
+  opacity: 0.66;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--cian-suave) 3px, transparent 3px) 0 0,
+    linear-gradient(to bottom, var(--cian-suave) 3px, transparent 3px) 0 0,
+    linear-gradient(to left, var(--cian-suave) 3px, transparent 3px) 100% 0,
+    linear-gradient(to bottom, var(--cian-suave) 3px, transparent 3px) 100% 0,
+    linear-gradient(to right, var(--cian-suave) 3px, transparent 3px) 0 100%,
+    linear-gradient(to top, var(--cian-suave) 3px, transparent 3px) 0 100%,
+    linear-gradient(to left, var(--cian-suave) 3px, transparent 3px) 100% 100%,
+    linear-gradient(to top, var(--cian-suave) 3px, transparent 3px) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 28px 28px;
+  filter: drop-shadow(0 0 5px rgba(79, 209, 255, 0.5));
+}
+
+.bruma-inicial {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(92, 181, 255, 0.09), transparent 38%),
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(79, 209, 255, 0.03) 50%,
+      transparent 70%
+    );
+  mix-blend-mode: screen;
+  animation: brumaInicial 10s ease-in-out infinite alternate;
+}
+
+.inicio-contenido {
+  display: flex;
+  width: min(100%, 900px);
+  padding: clamp(26px, 7vw, 62px) 18px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.subtitulo {
+  order: -1;
+  margin-bottom: clamp(16px, 3.5vw, 25px);
+  padding-left: 0.9em;
+  color: var(--cian);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(0.55rem, 2.5vw, 0.72rem);
+  font-weight: 900;
+  letter-spacing: clamp(0.35rem, 2.8vw, 0.78rem);
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(79, 209, 255, 0.62);
+}
+
+.tituloPrincipal {
+  max-width: 900px;
+  margin-bottom: clamp(28px, 6vw, 46px);
+  color: #e9f8ff;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1.05rem, 4.7vw, 1.68rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.05rem, 0.7vw, 0.25rem);
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(122, 216, 255, 0.42),
+    0 0 34px rgba(79, 209, 255, 0.16);
+}
+
+.biometrico {
+  position: relative;
+  width: var(--scanner-size);
+  height: var(--scanner-size);
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(77, 216, 255, 0.18),
+      rgba(0, 0, 0, 0.98) 68%
+    ),
+    linear-gradient(rgba(122, 216, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 216, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 16px 16px, 16px 16px;
+  box-shadow:
+    inset 0 0 38px rgba(79, 209, 255, 0.28),
+    inset 0 0 12px rgba(79, 209, 255, 0.18),
+    0 24px 45px rgba(0, 0, 0, 0.7);
+}
+
+.biometrico::before {
+  position: absolute;
+  z-index: 0;
+  inset: 13%;
+  border: 1px solid rgba(122, 216, 255, 0.12);
+  border-radius: inherit;
+  content: "";
+  box-shadow: inset 0 0 20px rgba(79, 209, 255, 0.18);
+}
+
+.biometrico svg {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+#fondoCirculo {
+  fill: none;
+  stroke: rgba(125, 169, 196, 0.2);
+  stroke-width: 8;
+}
+
+#progresoCircular {
+  fill: none;
+  stroke: var(--cian-suave);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 691.15;
+  stroke-dashoffset: 691.15;
+  filter: drop-shadow(0 0 10px rgba(122, 216, 255, 0.88));
+  transition: stroke-dashoffset 80ms linear;
+}
+
+#huella {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(128px, 38vw, 160px);
+  aspect-ratio: 1;
+  padding: 0;
+  cursor: pointer;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  filter:
+    drop-shadow(0 0 8px rgba(79, 209, 255, 0.42))
+    opacity(0.44)
+    brightness(0.85);
+  transition: filter 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: respirar 3s ease-in-out infinite;
+}
+
+#huella img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+#huella.is-active {
+  filter:
+    drop-shadow(0 0 16px var(--cian))
+    drop-shadow(0 0 35px rgba(79, 209, 255, 0.82))
+    opacity(1)
+    brightness(1.22);
+  animation: latidoBiometrico 1.15s ease-in-out infinite;
+}
+
+#huella:disabled {
+  cursor: default;
+}
+
+#scannerLine {
+  position: absolute;
+  z-index: 5;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--cian) 50%, transparent);
+  box-shadow:
+    0 0 14px var(--cian),
+    0 0 5px rgba(255, 255, 255, 0.9);
+}
+
+#huella.is-active ~ #scannerLine {
+  opacity: 1;
+  animation: scan 1.2s linear infinite;
+}
+
+.hud-ring {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 400ms ease;
+}
+
+.ring-outer {
+  width: clamp(170px, 51vw, 210px);
+  height: clamp(170px, 51vw, 210px);
+  border: 2px dashed var(--cian-suave);
+  filter: drop-shadow(0 0 6px var(--cian-suave));
+}
+
+.ring-inner {
+  width: clamp(145px, 44vw, 180px);
+  height: clamp(145px, 44vw, 180px);
+  border: 2px dotted rgba(122, 216, 255, 0.86);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  filter: drop-shadow(0 0 8px var(--cian-suave));
+}
+
+#huella.is-active ~ .ring-outer {
+  opacity: 0.72;
+  animation: rotarDerecha 5s linear infinite;
+}
+
+#huella.is-active ~ .ring-inner {
+  opacity: 0.92;
+  animation: rotarIzquierda 3s linear infinite;
+}
+
+.nucleo-biometrico {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(79, 209, 255, 0.11), transparent 66%);
+  opacity: 0.4;
+}
+
+#mensajeHuella {
+  display: flex;
+  margin-top: clamp(22px, 5vw, 30px);
+  padding: 0 16px;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mensaje1,
+.mensaje2 {
+  color: rgba(230, 247, 255, 0.95);
+  font-size: clamp(0.78rem, 3.2vw, 0.98rem);
+  line-height: 1.45;
+}
+
+.mensaje1 {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.mensaje2 {
+  color: rgba(122, 216, 255, 0.74);
+  font-family: "Share Tech Mono", monospace;
+  font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+  letter-spacing: 0.08em;
+}
+
+.onda-choque {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: var(--scanner-size);
+  height: var(--scanner-size);
+  border: 1.5px solid rgba(122, 216, 255, 0.46);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.8);
+  animation: expandirOndaEcho 3s cubic-bezier(0.1, 0.5, 0.2, 1) forwards;
+}
+
+/* =========================================================
+   ANIMACIONES DEL ACCESO BIOMÉTRICO
+========================================================= */
+
+@keyframes campoEstelar {
+  from {
+    background-position: 0 0, 130px 130px;
+  }
+
+  to {
+    background-position: 0 -380px, 130px -110px;
+  }
+}
+
+@keyframes pulsoCampo {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.96) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06) rotate(10deg);
+  }
+}
+
+@keyframes brumaInicial {
+  from {
+    opacity: 0.45;
+    transform: translateX(-2%) scale(1);
+  }
+
+  to {
+    opacity: 0.86;
+    transform: translateX(2%) scale(1.08);
+  }
+}
+
+@keyframes respirar {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.035);
+  }
+}
+
+@keyframes latidoBiometrico {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@keyframes scan {
+  from {
+    top: 8%;
+  }
+
+  to {
+    top: 92%;
+  }
+}
+
+@keyframes rotarDerecha {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes rotarIzquierda {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes expandirOndaEcho {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow:
+      inset 0 0 22px rgba(122, 216, 255, 0.3),
+      0 0 20px rgba(122, 216, 255, 0.3);
+  }
+
+  38% {
+    opacity: 0.55;
+  }
+
+  100% {
+    border-color: transparent;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(6);
+    box-shadow: 0 0 70px transparent;
+  }
+}
+
+/* =========================================================
+   ACTOS II, III, IV Y V
+   SISTEMA / IDENTIFICACIÓN / SOBRECARGA
+========================================================= */
+
+#pantallaBienvenida {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background: #000000;
+  color: var(--blanco);
+  font-family: "Orbitron", sans-serif;
+}
+
+#matrixCanvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.36;
+  pointer-events: none;
+  transition: opacity 1200ms ease, filter 1200ms ease;
+}
+
+.fondoSistema {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(79, 209, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 12% 20%, rgba(79, 209, 255, 0.06), transparent 22%),
+    radial-gradient(circle at 88% 74%, rgba(79, 209, 255, 0.06), transparent 25%);
+  transition: opacity 1.2s ease;
+}
+
+.lineasSistema {
+  position: absolute;
+  z-index: 1;
+  inset: -10%;
+  opacity: 0.28;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 46%,
+      rgba(79, 209, 255, 0.12) 48%,
+      transparent 50%
+    ),
+    linear-gradient(
+      300deg,
+      transparent 46%,
+      rgba(79, 209, 255, 0.09) 48%,
+      transparent 50%
+    );
+  background-size: 180px 180px;
+  animation: lineasSistemaMovimiento 13s linear infinite paused;
+}
+
+/* Destello del colapso y renacimiento */
+
+#destelloRenacer {
+  position: fixed;
+  z-index: 95;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 195, 214, 0.96) 8%,
+      rgba(255, 101, 138, 0.65) 24%,
+      transparent 60%
+    );
+  mix-blend-mode: screen;
+}
+
+#destelloRenacer.activar-destello {
+  animation: destelloRenacer 950ms ease-out forwards;
+}
+
+/* Panel principal */
+
+.panelSistema {
+  position: relative;
+  z-index: 10;
+  width: min(850px, calc(100% - 32px));
+  max-height: none;
+  overflow: hidden;
+  padding: clamp(26px, 6vw, 45px) clamp(18px, 5vw, 35px);
+  border: 1px solid rgba(79, 209, 255, 0.28);
+  border-radius: var(--radio-panel);
+  background: var(--azul-panel);
+  box-shadow:
+    0 24px 58px rgba(0, 0, 0, 0.9),
+    inset 0 0 34px rgba(79, 209, 255, 0.06);
+  color: var(--blanco);
+  text-align: center;
+  text-shadow: 0 0 10px rgba(79, 209, 255, 0.2);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 900ms ease,
+    background 900ms ease,
+    box-shadow 900ms ease;
+}
+
+.panelSistema.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.panelSistema::before {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--cian) 12px, transparent 12px) 0 0,
+    linear-gradient(to bottom, var(--cian) 12px, transparent 12px) 0 0,
+    linear-gradient(to left, var(--cian) 12px, transparent 12px) 100% 0,
+    linear-gradient(to bottom, var(--cian) 12px, transparent 12px) 100% 0,
+    linear-gradient(to right, var(--cian) 12px, transparent 12px) 0 100%,
+    linear-gradient(to top, var(--cian) 12px, transparent 12px) 0 100%,
+    linear-gradient(to left, var(--cian) 12px, transparent 12px) 100% 100%,
+    linear-gradient(to top, var(--cian) 12px, transparent 12px) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+
+.encabezadoSistema {
+  margin-bottom: clamp(20px, 4vw, 26px);
+  color: rgba(122, 216, 255, 0.7);
+  font-size: clamp(0.62rem, 2.5vw, 0.76rem);
+  font-weight: 900;
+  letter-spacing: clamp(0.2rem, 2vw, 0.38rem);
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.barraSistema {
+  width: 100%;
+  height: 7px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(79, 209, 255, 0.12);
+  border-radius: 99px;
+  background: rgba(17, 24, 39, 0.82);
+}
+
+#progresoSistema {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00f2fe, var(--cian));
+  box-shadow: 0 0 12px var(--cian);
+  transition: width 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.porcentajeSistema {
+  margin-bottom: clamp(14px, 3vw, 18px);
+  color: var(--cian);
+  font-family: "Share Tech Mono", monospace;
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+#estadoAcceso {
+  min-height: 2.9em;
+  margin: 0 auto clamp(24px, 4.5vw, 40px);
+  color: var(--blanco);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1rem, 4vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.02rem, 0.5vw, 0.12rem);
+  line-height: 1.45;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+#contenedorDetalleOculto {
+  display: none;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(79, 209, 255, 0.18);
+  color: var(--texto-suave);
+  font-family: "Share Tech Mono", monospace;
+}
+
+#tituloDetalleOculto {
+  margin-bottom: 8px;
+  color: #9cb9c8;
+  font-size: clamp(0.74rem, 2.8vw, 0.94rem);
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+#valorDetalleOculto {
+  color: var(--cian);
+  font-size: clamp(0.9rem, 3.5vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+/* Paneles que se revelan después */
+
+.panel-oculto {
+  display: none;
+}
+
+/* =========================================================
+   IDENTIFICACIÓN DE JIMENA
+========================================================= */
+
+.contenedor-mecanografico {
+  display: flex;
+  min-height: 1.6em;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#nombreMecanografico {
+  color: var(--blanco);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1.25rem, 5.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 16px rgba(79, 209, 255, 0.65);
+}
+
+#cursorBlink {
+  color: var(--cian);
+  font-size: clamp(1.25rem, 5.5vw, 2rem);
+  font-weight: 300;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+/* Sello especial que aparece después del nombre */
+
+.sello-identidad {
+  width: min(100%, 540px);
+  margin: clamp(22px, 5vw, 32px) auto 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(122, 216, 255, 0.32);
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(79, 209, 255, 0.08),
+      rgba(79, 209, 255, 0.015)
+    );
+  box-shadow:
+    inset 0 0 18px rgba(79, 209, 255, 0.08),
+    0 0 20px rgba(79, 209, 255, 0.08);
+  color: var(--cian-claro);
+  opacity: 0;
+  text-align: center;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sello-identidad.mostrar-sello {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sello-identidad span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--cian);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(0.64rem, 2.6vw, 0.8rem);
+  font-weight: 800;
+  letter-spacing: clamp(0.1rem, 1vw, 0.2rem);
+  text-transform: uppercase;
+}
+
+.sello-identidad p {
+  color: rgba(233, 248, 255, 0.9);
+  font-size: clamp(0.78rem, 3vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+#datosJimena {
+  display: flex;
+  margin-top: clamp(28px, 6vw, 40px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.dato-oculto {
+  width: 100%;
+  padding: 13px 15px;
+  border-left: 3px solid transparent;
+  background: rgba(79, 209, 255, 0.025);
+  color: var(--blanco);
+  font-family: "Montserrat", sans-serif;
+  opacity: 0;
+  text-align: center;
+  transform: translateY(14px);
+  transition:
+    opacity 850ms ease,
+    transform 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 850ms ease;
+}
+
+.dato-oculto.visible {
+  border-left-color: var(--cian);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.label-dato {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--cian);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(0.62rem, 2.5vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.1rem, 1vw, 0.18rem);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.dato-oculto p {
+  color: var(--blanco);
+  font-size: clamp(0.95rem, 3.7vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.5;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.16),
+    0 0 20px rgba(79, 209, 255, 0.1);
+}
+
+.fecha-creacion {
+  color: rgba(184, 211, 229, 0.56) !important;
+  font-family: "Share Tech Mono", monospace !important;
+  font-size: clamp(0.68rem, 2.6vw, 0.82rem) !important;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   SOBRECARGA EMOCIONAL
+========================================================= */
+
+#pantallaBienvenida.sistema-infectado {
+  background: radial-gradient(circle at center, #2e081b 0%, #050106 100%);
+}
+
+#pantallaBienvenida.sistema-infectado #matrixCanvas {
+  opacity: 0.42;
+  filter: hue-rotate(290deg) saturate(1.5);
+}
+
+.barra-infectada {
+  background: linear-gradient(90deg, var(--rosa-fuerte), var(--rosa)) !important;
+  box-shadow:
+    0 0 24px var(--rosa-fuerte),
+    0 0 48px rgba(255, 0, 85, 0.56) !important;
+  animation: vibrarBarraFuerte 120ms infinite alternate;
+}
+
+.porcentaje-infectado {
+  color: var(--rosa) !important;
+  text-shadow:
+    0 0 15px var(--rosa-fuerte),
+    0 0 30px var(--rosa-fuerte);
+  animation: pulsoInfeccion 300ms infinite alternate;
+}
+
+.estado-infectado {
+  color: #ffe4e9 !important;
+  text-shadow: 0 0 15px var(--rosa) !important;
+}
+
+#panelActo2.caja-fase-fractura-1 {
+  border-color: var(--rosa-fuerte);
+  box-shadow:
+    0 0 26px rgba(255, 0, 85, 0.58),
+    inset 0 0 16px rgba(255, 0, 85, 0.38);
+  animation: microTemblores 180ms infinite alternate;
+}
+
+#panelActo2.caja-fase-fractura-2 {
+  border-color: var(--rosa);
+  background: rgba(34, 5, 20, 0.88);
+  box-shadow:
+    0 0 44px var(--rosa-fuerte),
+    inset 0 0 21px var(--rosa-fuerte);
+  filter: drop-shadow(0 0 12px rgba(255, 0, 85, 0.86));
+  animation: latidoAgresivo 150ms infinite alternate;
+}
+
+#panelActo2.caja-fase-fractura-3 {
+  border-color: var(--blanco);
+  background: rgba(46, 8, 27, 0.95);
+  box-shadow:
+    0 0 65px var(--rosa-fuerte),
+    inset 0 0 35px var(--rosa-fuerte);
+  animation: glitchFractura 100ms infinite;
+}
+
+.caja-explotada {
+  animation: estallidoCaja 620ms cubic-bezier(0.1, 0.8, 0.3, 1) forwards !important;
+}
+
+.nube-humo-rosa {
+  position: fixed;
+  z-index: 75;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 111, 150, 0.86) 0%,
+      rgba(255, 0, 85, 0.32) 48%,
+      rgba(255, 0, 85, 0) 72%
+    );
+  filter: blur(13px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: expandirHumo 2500ms cubic-bezier(0.1, 0.4, 0.1, 1) forwards;
+}
+
+/* =========================================================
+   MENSAJES CENTRALES DESPUÉS DE LA EXPLOSIÓN
+========================================================= */
+
+.contenedor-mensajes-centro {
+  position: relative;
+  z-index: 30;
+  width: min(900px, calc(100% - 38px));
+  padding: 28px 18px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.texto-centro-alerta,
+.texto-centro-tech,
+.texto-centro-romantico,
+.texto-centro-contador {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.texto-centro-alerta {
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 101, 138, 0.72);
+  border-radius: 14px;
+  background: rgba(43, 7, 25, 0.58);
+  box-shadow: 0 0 20px rgba(255, 0, 85, 0.35);
+  color: #ffdce6;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1rem, 4.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.texto-centro-tech {
+  color: #ffd3df;
+  font-family: "Share Tech Mono", monospace;
+  font-size: clamp(1rem, 4.2vw, 1.72rem);
+  line-height: 1.6;
+  text-shadow: 0 0 16px rgba(255, 101, 138, 0.62);
+}
+
+.texto-centro-romantico {
+  color: var(--rosa-claro);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.55rem, 7vw, 3rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 0 18px rgba(255, 101, 138, 0.72);
+}
+
+.texto-centro-contador {
+  color: var(--blanco);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(6rem, 30vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 0 35px var(--rosa-fuerte),
+    0 0 10px var(--rosa-fuerte);
+}
+
+.intermitencia-critica {
+  animation: parpadeoConsola 180ms infinite alternate;
+}
+
+/* =========================================================
+   RENACIMIENTO ROMÁNTICO
+========================================================= */
+
+.tema-rosa {
+  background: radial-gradient(circle at center, #1d0713 0%, #070105 100%) !important;
+}
+
+.tema-rosa .panelSistema {
+  border-color: rgba(255, 117, 151, 0.38);
+  background: var(--panel-rosa);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.9),
+    inset 0 0 42px rgba(255, 117, 151, 0.08),
+    0 0 32px rgba(255, 117, 151, 0.15);
+}
+
+.tema-rosa .panelSistema::before {
+  background:
+    linear-gradient(to right, var(--rosa) 12px, transparent 12px) 0 0,
+    linear-gradient(to bottom, var(--rosa) 12px, transparent 12px) 0 0,
+    linear-gradient(to left, var(--rosa) 12px, transparent 12px) 100% 0,
+    linear-gradient(to bottom, var(--rosa) 12px, transparent 12px) 100% 0,
+    linear-gradient(to right, var(--rosa) 12px, transparent 12px) 0 100%,
+    linear-gradient(to top, var(--rosa) 12px, transparent 12px) 0 100%,
+    linear-gradient(to left, var(--rosa) 12px, transparent 12px) 100% 100%,
+    linear-gradient(to top, var(--rosa) 12px, transparent 12px) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+
+.bienvenida-titulo,
+.bienvenida-sub,
+.bienvenida-firma {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 1100ms ease,
+    transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bienvenida-titulo.aparecer,
+.bienvenida-sub.aparecer,
+.bienvenida-firma.aparecer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bienvenida-titulo {
+  margin-bottom: clamp(30px, 7vw, 45px);
+  color: #ffafc4;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(0.72rem, 3vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.14rem, 2vw, 0.36rem);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.bienvenida-titulo span {
+  display: block;
+  margin-top: 16px;
+  color: var(--blanco);
+  font-size: clamp(1.7rem, 7vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-shadow:
+    0 0 16px rgba(255, 101, 138, 0.7),
+    0 0 35px rgba(255, 101, 138, 0.3);
+  text-transform: none;
+}
+
+.bienvenida-sub {
+  position: relative;
+  margin-bottom: clamp(32px, 7vw, 50px);
+  padding-top: 28px;
+  color: #ffe4e9;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(0.98rem, 4vw, 1.18rem);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.bienvenida-sub::before {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 60%;
+  height: 1px;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 101, 138, 0.68),
+    transparent
+  );
+}
+
+.bienvenida-firma {
+  display: inline-block;
+  width: min(100%, 620px);
+  padding-top: 28px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  color: #bab0b5;
+  font-size: clamp(0.68rem, 2.7vw, 0.82rem);
+  letter-spacing: clamp(0.08rem, 1vw, 0.2rem);
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.bienvenida-firma span {
+  display: block;
+  margin-top: 12px;
+  color: var(--blanco);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1rem, 4.2vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-shadow:
+    0 0 15px rgba(255, 255, 255, 0.42),
+    0 0 30px rgba(255, 101, 138, 0.22);
+  text-transform: none;
+}
+
+.particula-magica {
+  position: absolute;
+  z-index: 20;
+  bottom: -25px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--oro);
+  box-shadow:
+    0 0 8px var(--oro),
+    0 0 16px var(--oro);
+  animation: flotarParticula linear forwards;
+}
+
+/* =========================================================
+   PANTALLA DE TÍTULO
+   NACIMIENTO DE "NUESTRA HISTORIA INFINITA"
+========================================================= */
+
+#pantallaTitulo {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      #3b0d24 0%,
+      #18030c 50%,
+      #030002 100%
+    );
+  opacity: 1;
+  text-align: center;
+  transition: opacity 1250ms ease;
+}
+
+#pantallaTitulo.saliendo {
+  opacity: 0;
+}
+
+.titulo-historia-contenido {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 1000px);
+  padding: 24px;
+}
+
+#tituloHistoria {
+  margin-bottom: 26px;
+  color: var(--blanco);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3rem, 12vw, 4.8rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  opacity: 0;
+  transform: translateY(30px);
+  text-shadow:
+    0 0 20px rgba(255, 101, 138, 0.44),
+    0 0 46px rgba(255, 182, 193, 0.22),
+    2px 2px 10px rgba(0, 0, 0, 0.54);
+  transition:
+    opacity 1900ms ease,
+    transform 2100ms cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+#subtituloHistoria {
+  padding-left: 0.6em;
+  color: var(--rosa-claro);
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(0.7rem, 3vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: clamp(0.2rem, 2vw, 0.7rem);
+  line-height: 1.5;
+  opacity: 0;
+  text-transform: uppercase;
+  transform: translateY(20px);
+  text-shadow: 0 0 12px rgba(255, 182, 193, 0.34);
+  transition:
+    opacity 1800ms ease,
+    transform 2100ms cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.mostrar-titulo {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.estrellas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(255, 230, 235, 0.86) 1px,
+    transparent 1.6px
+  );
+}
+
+.capa1 {
+  opacity: 0.26;
+  background-size: 200px 200px;
+  animation: moverEstrellasRomantico 180s linear infinite;
+}
+
+.capa2 {
+  opacity: 0.38;
+  background-size: 350px 350px;
+  animation: moverEstrellasRomantico 260s linear infinite;
+}
+
+.capa3 {
+  opacity: 0.16;
+  background-size: 600px 600px;
+  animation: moverEstrellasRomantico 340s linear infinite;
+}
+
+.halo-titulo {
+  position: absolute;
+  z-index: 0;
+  width: min(90vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 114, 155, 0.16),
+    rgba(255, 114, 155, 0.02) 42%,
+    transparent 69%
+  );
+  filter: blur(14px);
+  animation: haloRomantico 8s ease-in-out infinite;
+}
+
+/* Luz central que nace después del colapso */
+
+.semilla-estelar {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 14px #ffffff,
+    0 0 42px var(--rosa),
+    0 0 95px var(--rosa-fuerte);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+.semilla-estelar.nacer {
+  animation: nacerSemilla 3100ms cubic-bezier(0.15, 0.7, 0.2, 1) forwards;
+}
+
+.anillo-nacimiento {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 191, 210, 0.92);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+.anillo-nacimiento-uno.nacer {
+  animation: expandirNacimiento 2600ms cubic-bezier(0.1, 0.5, 0.2, 1) 550ms forwards;
+}
+
+.anillo-nacimiento-dos.nacer {
+  animation: expandirNacimiento 2900ms cubic-bezier(0.1, 0.5, 0.2, 1) 1050ms forwards;
+}
+
+/* =========================================================
+   HISTORIA Y CONTADOR
+========================================================= */
+
+#historiaCompleta {
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(86, 12, 47, 0.45),
+      transparent 30%
+    ),
+    linear-gradient(
+      #0a0307,
+      #030204 55%,
+      #12030b
+    );
+}
+
+#pantallaContador {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(34px, 8vw, 76px) 20px;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.68),
+      rgba(0, 0, 0, 0.88)
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(255, 101, 138, 0.13),
+      transparent 46%
+    );
+  text-align: center;
+}
+
+.contador-aurora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 101, 138, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 30% 78%,
+      rgba(255, 217, 143, 0.07),
+      transparent 20%
+    );
+  filter: blur(16px);
+  animation: auroraContador 13s ease-in-out infinite alternate;
+}
+
+.fechaEspecial,
+.tituloContador,
+#contador,
+.fraseHistoria,
+.flechaScroll {
+  position: relative;
+  z-index: 1;
+}
+
+/* Entrada progresiva al contador */
+
+.entrada-contador {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.entrada-contador.mostrar-contador {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1200ms ease,
+    transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fechaEspecial {
+  margin-bottom: clamp(28px, 7vw, 52px);
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8dce4;
+  font-size: clamp(0.76rem, 3.2vw, 0.95rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.tituloContador {
+  max-width: 760px;
+  margin-bottom: clamp(32px, 7vw, 58px);
+  color: var(--blanco);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 8vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#contador {
+  display: grid;
+  width: min(100%, 720px);
+  margin-bottom: clamp(34px, 7vw, 60px);
+  padding: clamp(16px, 4vw, 28px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(9px);
+}
+
+.tiempo {
+  min-width: 0;
+}
+
+.tiempo span {
+  display: block;
+  overflow: hidden;
+  color: var(--rosa-claro);
+  font-size: clamp(1.6rem, 7vw, 3.55rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 15px rgba(255, 101, 138, 0.36);
+}
+
+.tiempo small {
+  display: block;
+  margin-top: 9px;
+  color: rgba(255, 235, 240, 0.72);
+  font-size: clamp(0.54rem, 2.2vw, 0.72rem);
+  letter-spacing: clamp(0.05rem, 0.6vw, 0.14rem);
+  text-transform: uppercase;
+}
+
+.fraseHistoria {
+  max-width: 620px;
+  color: #f9e5ea;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.75;
+  text-shadow: 0 0 18px rgba(255, 101, 138, 0.18);
+}
+
+.flechaScroll {
+  margin-top: clamp(26px, 6vw, 42px);
+  color: var(--rosa-claro);
+  font-size: 2rem;
+  animation: flechaBaja 1.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   CAPÍTULOS Y ESCENAS DE LA HISTORIA
+========================================================= */
+
+.capitulo,
+.escena {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(52px, 10vw, 100px) 24px;
+  place-items: center;
+}
+
+.capitulo {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 101, 138, 0.12),
+      transparent 46%
+    ),
+    linear-gradient(
+      155deg,
+      #11030a,
+      #210715 50%,
+      #080105
+    );
+}
+
+.portadaCapitulo {
+  max-width: 760px;
+  text-align: center;
+}
+
+.numeroCapitulo {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--rosa-claro);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(0.68rem, 2.8vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.15rem, 1.7vw, 0.35rem);
+  text-transform: uppercase;
+}
+
+.portadaCapitulo h2 {
+  margin-bottom: 28px;
+  color: var(--blanco);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.35rem, 10vw, 4.3rem);
+  font-style: italic;
+  line-height: 1.08;
+}
+
+.portadaCapitulo p,
+.textoEscena {
+  color: rgba(255, 239, 244, 0.88);
+  font-size: clamp(1rem, 4vw, 1.22rem);
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+.escena {
+  background:
+    radial-gradient(
+      circle at 50% 14%,
+      rgba(255, 150, 180, 0.11),
+      transparent 24%
+    ),
+    linear-gradient(
+      #0b0207,
+      #16040d 60%,
+      #070104
+    );
+}
+
+.contenidoEscena {
+  width: min(100%, 760px);
+  text-align: center;
+}
+
+.marco-foto {
+  position: relative;
+  margin-bottom: clamp(28px, 6vw, 42px);
+}
+
+.marco-foto::before {
+  position: absolute;
+  z-index: 0;
+  inset: -14px;
+  border-radius: 34px;
+  content: "";
+  opacity: 0.68;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 217, 143, 0.38),
+    rgba(255, 101, 138, 0.25),
+    transparent
+  );
+  filter: blur(15px);
+}
+
+.fotoHistoria {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: clamp(18px, 4vw, 30px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+}
+
+.tituloEscena {
+  margin-bottom: 22px;
+  color: var(--blanco);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.15rem, 9vw, 3.4rem);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.revelar {
+  opacity: 0;
+  transform: translateY(70px);
+}
+
+.revelar.revelado {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1200ms ease,
+    transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================================================
+   CONTROLES FLOTANTES
+========================================================= */
+
+#controlesExperiencia {
+  position: fixed;
+  z-index: 100;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  max-width: calc(100vw - 28px);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.control-flotante {
+  display: inline-flex;
+  min-height: 42px;
+  padding: 10px 14px;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 183, 197, 0.28);
+  border-radius: 999px;
+  background: rgba(17, 4, 12, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  color: #ffe5eb;
+  cursor: pointer;
+  font-size: clamp(0.72rem, 3vw, 0.84rem);
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.control-flotante:hover {
+  border-color: rgba(255, 183, 197, 0.7);
+  background: rgba(48, 9, 26, 0.86);
+  transform: translateY(-2px);
+}
+
+.control-icono {
+  color: var(--rosa-claro);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.control-pausa {
+  border-color: rgba(122, 216, 255, 0.25);
+  color: #dff6ff;
+}
+
+.control-pausa .control-icono {
+  color: var(--cian);
+}
+
+#avisoSistema {
+  position: fixed;
+  z-index: 120;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  padding: 10px 15px;
+  border: 1px solid rgba(79, 209, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(0, 8, 18, 0.78);
+  box-shadow: 0 0 20px rgba(79, 209, 255, 0.32);
+  color: var(--cian);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+#avisoSistema.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.secuencia-pausada *,
+.secuencia-pausada *::before,
+.secuencia-pausada *::after {
+  animation-play-state: paused !important;
+}
+
+/* =========================================================
+   ANIMACIONES DEL SISTEMA Y LA SOBRECARGA
+========================================================= */
+
+@keyframes lineasSistemaMovimiento {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(120px, -120px, 0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vibrarBarraFuerte {
+  from {
+    transform: translateY(-2px) scaleX(1);
+  }
+
+  to {
+    transform: translateY(2px) scaleX(1.05);
+  }
+}
+
+@keyframes pulsoInfeccion {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes microTemblores {
+  from {
+    transform: translate(1px, 1px);
+  }
+
+  to {
+    transform: translate(-1px, -1px);
+  }
+}
+
+@keyframes latidoAgresivo {
+  from {
+    filter: hue-rotate(0deg);
+    transform: skewX(-2deg) scale(1.01);
+  }
+
+  to {
+    filter: hue-rotate(20deg);
+    transform: skewX(-2.5deg) scale(1.03);
+  }
+}
+
+@keyframes glitchFractura {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: rotate(-1.5deg) skewY(1deg) translate(2px, -1px);
+  }
+
+  20% {
+    transform: rotate(-1.5deg) skewY(1deg) translate(-2px, 2px);
+  }
+
+  40% {
+    clip-path: inset(15% 0 35% 0);
+  }
+
+  42% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  100% {
+    transform: rotate(-1.8deg) skewY(1.2deg) translate(0, 0);
+  }
+}
+
+@keyframes estallidoCaja {
+  0% {
+    filter: blur(0);
+    opacity: 1;
+    transform: rotate(-1.5deg) scale(1.05);
+  }
+
+  30% {
+    border-color: #ffffff;
+    filter: blur(4px);
+    transform: rotate(5deg) scale(1.25);
+  }
+
+  100% {
+    filter: blur(30px);
+    opacity: 0;
+    transform: rotate(-5deg) scale(0);
+  }
+}
+
+@keyframes expandirHumo {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  16% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      var(--dest-x),
+      var(--dest-y)
+    ) scale(var(--escala-final));
+  }
+}
+
+@keyframes parpadeoConsola {
+  from {
+    filter: brightness(0.9);
+    opacity: 0.9;
+  }
+
+  to {
+    filter: brightness(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes flotarParticula {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0);
+  }
+
+  18% {
+    opacity: 0.82;
+    transform: translateY(-20vh) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-105vh) scale(0);
+  }
+}
+
+@keyframes destelloRenacer {
+  0% {
+    opacity: 0;
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   ANIMACIONES DEL NACIMIENTO DEL UNIVERSO
+========================================================= */
+
+@keyframes moverEstrellasRomantico {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(-600px) rotate(5deg);
+  }
+}
+
+@keyframes haloRomantico {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes nacerSemilla {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(14);
+  }
+
+  100% {
+    opacity: 0.1;
+    transform: translate(-50%, -50%) scale(48);
+  }
+}
+
+@keyframes expandirNacimiento {
+  0% {
+    opacity: 0.86;
+    transform: translate(-50%, -50%) scale(0.2);
+    box-shadow: 0 0 14px rgba(255, 133, 166, 0.9);
+  }
+
+  100% {
+    border-color: transparent;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(90);
+    box-shadow: 0 0 90px transparent;
+  }
+}
+
+/* =========================================================
+   ANIMACIONES DEL CONTADOR
+========================================================= */
+
+@keyframes auroraContador {
+  from {
+    opacity: 0.55;
+    transform: translate(-2%, -1%) scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(2%, 3%) scale(1.08);
+  }
+}
+
+@keyframes flechaBaja {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+}
+
+/* =========================================================
+   AJUSTES PARA CELULAR Y PANTALLAS PEQUEÑAS
+========================================================= */
+
+@media (max-width: 560px) {
+  .hud-corners {
+    background-size: 22px 22px;
+  }
+
+  .panelSistema {
+    max-height: none;
+    overflow: hidden;
+    border-radius: 19px;
+  }
+
+  #contador {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 10px;
+  }
+
+  .tiempo:nth-child(-n + 2) {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  #controlesExperiencia {
+    left: 14px;
+    align-items: stretch;
+  }
+
+  .control-flotante {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .inicio-contenido {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .tituloPrincipal {
+    letter-spacing: 0.04rem;
+  }
+
+  .subtitulo {
+    padding-left: 0.5em;
+    letter-spacing: 0.28rem;
+  }
+
+  .texto-centro-alerta {
+    font-size: 0.9rem;
+  }
+
+  .bienvenida-titulo span {
+    font-size: 1.5rem;
+  }
+}
+
+/* Pantallas horizontales bajas:
+   se desplaza toda la pantalla y no aparece barra dentro del panel */
+
+@media (max-height: 620px) and (max-width: 900px) {
+  #pantallaBienvenida {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 18px 0;
+  }
+
+  .panelSistema {
+    margin: auto 0;
+  }
+}
+
+@media (min-width: 900px) {
+  #contador {
+    padding: 30px;
+  }
+
+  .escena {
+    padding-top: 110px;
+    padding-bottom: 110px;
+  }
+}
+
+/* Para personas que prefieren menos movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

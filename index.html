@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061a4b">
+  <meta name="description" content="Una experiencia digital creada especialmente para Laura Jimena López Rodríguez.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Nuestra Historia Infinita</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Share+Tech+Mono&display=swap"
+  >
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="js/crear.js" defer></script>
+</head>
+
+<body>
+
+  <!-- AMBIENTE GENERAL -->
+  <div class="ambiente-global" aria-hidden="true">
+    <div id="estrellas"></div>
+    <div id="nebula1"></div>
+    <div id="nebula2"></div>
+  </div>
+
+  <!-- =====================================================
+       ACTO I — ACCESO BIOMÉTRICO
+  ====================================================== -->
+  <section id="pantallaInicio" aria-labelledby="tituloAcceso">
+
+    <div class="hud-corners" aria-hidden="true"></div>
+    <div class="bruma-inicial" aria-hidden="true"></div>
+
+    <div class="inicio-contenido">
+
+      <p class="subtitulo">Identidad requerida</p>
+
+      <h1 id="tituloAcceso" class="tituloPrincipal">
+        Una experiencia ha sido preparada<br>
+        para una persona muy especial
+      </h1>
+
+      <div id="circulo" class="biometrico" aria-hidden="true">
+
+        <svg viewBox="0 0 260 260" focusable="false">
+          <circle cx="130" cy="130" r="110" id="fondoCirculo"></circle>
+          <circle cx="130" cy="130" r="110" id="progresoCircular"></circle>
+        </svg>
+
+        <button
+          id="huella"
+          type="button"
+          aria-label="Mantén presionada la huella para iniciar la experiencia"
+          aria-describedby="estadoHuella"
+          aria-pressed="false"
+        >
+          <img
+            src="images/huella.png"
+            alt=""
+            draggable="false"
+            fetchpriority="high"
+          >
+        </button>
+
+        <div id="scannerLine"></div>
+
+        <div class="hud-ring ring-outer"></div>
+        <div class="hud-ring ring-inner"></div>
+
+        <div class="nucleo-biometrico" aria-hidden="true"></div>
+      </div>
+
+      <div id="mensajeHuella">
+        <p id="estadoHuella" class="mensaje1" role="status">
+          Mantén presionada tu huella
+        </p>
+
+        <p class="mensaje2">
+          para comenzar la experiencia
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ACTOS II, III, IV Y V
+       SISTEMA / IDENTIFICACIÓN / SOBRECARGA / RENACIMIENTO
+  ====================================================== -->
+  <section
+    id="pantallaBienvenida"
+    class="tema-hacker"
+    hidden
+    aria-live="polite"
+  >
+
+    <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+    <div
+      class="fondoSistema"
+      id="fondoSistemaAnim"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="lineasSistema"
+      id="lineasSistemaAnim"
+      aria-hidden="true"
+    ></div>
+
+    <div id="destelloRenacer" aria-hidden="true"></div>
+
+    <!-- PANEL DEL SISTEMA -->
+    <section
+      class="panelSistema"
+      id="panelActo2"
+      aria-labelledby="estadoAcceso"
+    >
+
+      <div class="encabezadoSistema">
+        Sistema de acceso seguro
+      </div>
+
+      <div class="barraSistema" aria-hidden="true">
+        <div id="progresoSistema"></div>
+      </div>
+
+      <p id="porcentajeSistema" class="porcentajeSistema">
+        0%
+      </p>
+
+      <h2 id="estadoAcceso">
+        Iniciando protocolo...
+      </h2>
+
+      <div id="contenedorDetalleOculto">
+        <p id="tituloDetalleOculto"></p>
+        <p id="valorDetalleOculto"></p>
+      </div>
+
+    </section>
+
+    <!-- PANEL DE IDENTIFICACIÓN DE JIMENA -->
+    <section
+      class="panelSistema panel-oculto"
+      id="panelActo3"
+      hidden
+      aria-live="polite"
+    >
+
+      <div class="contenedor-mecanografico">
+        <h2 id="nombreMecanografico"></h2>
+        <span id="cursorBlink" aria-hidden="true">|</span>
+      </div>
+
+      <div id="selloIdentidad" class="sello-identidad" hidden>
+        <span>Identidad confirmada</span>
+        <p>Nivel de coincidencia: única</p>
+        <p>Acceso emocional: permitido</p>
+      </div>
+
+      <div id="datosJimena">
+
+        <article class="dato-oculto" id="dato1">
+          <span class="label-dato">Estado</span>
+          <p>Persona favorita encontrada ❤️</p>
+        </article>
+
+        <article class="dato-oculto" id="dato2">
+          <span class="label-dato">Nivel de importancia</span>
+          <p>Incalculable</p>
+        </article>
+
+        <article class="dato-oculto" id="dato3">
+          <span class="label-dato">Ubicación actual</span>
+          <p>Dentro de mi corazón ❤️</p>
+        </article>
+
+        <article class="dato-oculto" id="dato4">
+          <p class="fecha-creacion">
+            Archivo creado: 03/03/2026
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PANEL DE BIENVENIDA ROMÁNTICA -->
+    <section
+      class="panelSistema panel-oculto"
+      id="panelActo5"
+      hidden
+    >
+
+      <h2 class="bienvenida-titulo">
+        Bienvenida
+        <span>Laura Jimena López Rodríguez ❤️</span>
+      </h2>
+
+      <p class="bienvenida-sub">
+        Esta experiencia fue preparada<br>
+        especialmente para ti.
+      </p>
+
+      <p class="bienvenida-firma">
+        Con cariño infinito:
+        <span>La persona que más te ama: Luis Miguel ❤️</span>
+      </p>
+
+    </section>
+
+  </section>
+
+  <!-- =====================================================
+       UMBRAL HACIA NUESTRA HISTORIA INFINITA
+  ====================================================== -->
+  <section
+    id="pantallaTitulo"
+    hidden
+    aria-labelledby="tituloHistoria"
+  >
+
+    <div class="estrellas capa1" aria-hidden="true"></div>
+    <div class="estrellas capa2" aria-hidden="true"></div>
+    <div class="estrellas capa3" aria-hidden="true"></div>
+
+    <div class="halo-titulo" aria-hidden="true"></div>
+
+    <div class="semilla-estelar" aria-hidden="true"></div>
+
+    <div
+      class="anillo-nacimiento anillo-nacimiento-uno"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="anillo-nacimiento anillo-nacimiento-dos"
+      aria-hidden="true"
+    ></div>
+
+    <div class="titulo-historia-contenido">
+
+      <h1 id="tituloHistoria">
+        Nuestra Historia Infinita
+      </h1>
+
+      <p id="subtituloHistoria">
+        Para ti, mi amor 🐬✨
+      </p>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       HISTORIA PRINCIPAL
+  ====================================================== -->
+  <main id="historiaCompleta" hidden>
+
+    <!-- CONTADOR -->
+    <section id="pantallaContador" aria-labelledby="tituloContador">
+
+      <div class="contador-aurora" aria-hidden="true"></div>
+
+      <div class="fechaEspecial entrada-contador">
+        03 de marzo de 2026
+      </div>
+
+      <h2 id="tituloContador" class="tituloContador entrada-contador">
+        Desde que comenzó nuestra historia
+      </h2>
+
+      <div
+        id="contador"
+        class="entrada-contador"
+        role="timer"
+        aria-live="off"
+      >
+
+        <div class="tiempo">
+          <span id="dias">0</span>
+          <small>Días</small>
+        </div>
+
+        <div class="tiempo">
+          <span id="horas">0</span>
+          <small>Horas</small>
+        </div>
+
+        <div class="tiempo">
+          <span id="minutos">0</span>
+          <small>Minutos</small>
+        </div>
+
+        <div class="tiempo">
+          <span id="segundos">0</span>
+          <small>Segundos</small>
+        </div>
+
+      </div>
+
+      <p class="fraseHistoria entrada-contador">
+        Desde aquel día...<br><br>
+        Mi lugar favorito dejó de ser un lugar.<br><br>
+        Y comenzó a ser una persona ❤️
+      </p>
+
+      <div class="flechaScroll entrada-contador" aria-hidden="true">
+        ↓
+      </div>
+
+    </section>
+
+    <!-- CAPÍTULO I -->
+    <section class="capitulo" aria-labelledby="capituloUno">
+
+      <div class="portadaCapitulo revelar">
+
+        <span class="numeroCapitulo">
+          Capítulo I
+        </span>
+
+        <h2 id="capituloUno">
+          El inicio de algo inesperado
+        </h2>
+
+        <p>
+          Hay historias que comienzan con una simple conversación.<br><br>
+          Y otras que terminan cambiando tu vida para siempre.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- PRIMERA ESCENA -->
+    <section class="escena">
+
+      <div class="contenidoEscena revelar">
+
+        <figure class="marco-foto">
+          <img
+            src="images/01_inicio_historia.png"
+            class="fotoHistoria"
+            alt="Un recuerdo del inicio de nuestra historia"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+
+        <h2 class="tituloEscena">
+          Aquí comenzó todo
+        </h2>
+
+        <p class="textoEscena">
+          Antes de cada gran historia existe un momento aparentemente sencillo.<br><br>
+          Un instante que parece normal.<br><br>
+          Pero que termina cambiándolo todo.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       CONTROLES FLOTANTES
+  ====================================================== -->
+  <div id="controlesExperiencia" hidden>
+
+    <!-- Aparece únicamente cuando inicia el contador -->
+    <button
+      id="musicToggle"
+      class="control-flotante"
+      type="button"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="control-icono" aria-hidden="true">♪</span>
+      <span class="control-texto">
+        Activar nuestra canción
+      </span>
+    </button>
+
+    <!-- Herramienta temporal para pruebas -->
+    <button
+      id="pausaToggle"
+      class="control-flotante control-pausa"
+      type="button"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="control-icono" aria-hidden="true">Ⅱ</span>
+      <span class="control-texto">
+        Pausar secuencia
+      </span>
+    </button>
+
+  </div>
+
+  <div id="avisoSistema" role="status" aria-live="polite"></div>
+
+  <!-- AUDIOS -->
+  <audio id="scannerAudio" preload="auto">
+    <source src="music/scanner.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="musica" preload="metadata" loop>
+    <source src="music/Eres.mp3" type="audio/mpeg">
+  </audio>
+
+</body>
+</html>
